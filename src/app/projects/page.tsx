@@ -2,13 +2,16 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { useTheme } from '@/lib/theme';
+import { useBackOr } from '@/lib/navigation';
 import { projects, projectFilterTags, tagCounts } from '@/lib/projects-data';
 
 const PROJECTS_NAV_IDX = 1;
 
 export default function ProjectsPage() {
   const router = useRouter();
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const { isDarkMode, toggleDarkMode } = useTheme();
+  const goBack = useBackOr('/');
   const [navHidden, setNavHidden] = useState(false);
   const [search, setSearch] = useState('');
   const [activeTag, setActiveTag] = useState('All');
@@ -126,7 +129,7 @@ export default function ProjectsPage() {
 
           <div className="flex items-center gap-2 sm:gap-4 md:absolute md:right-6">
             <button
-              onClick={() => setIsDarkMode(!isDarkMode)}
+              onClick={toggleDarkMode}
               className={`p-2 rounded-full transition-colors ${isDarkMode ? 'bg-gray-800 hover:bg-gray-700' : 'bg-white hover:bg-gray-100'}`}
             >
               {isDarkMode ? (
@@ -205,7 +208,7 @@ export default function ProjectsPage() {
       <div className="px-6 lg:px-12 pt-28 pb-0">
         <div className="max-w-7xl mx-auto pl-[10%] lg:pl-[15%]">
           <button
-            onClick={() => router.back()}
+            onClick={goBack}
             className="flex items-center gap-1.5 text-sm font-medium transition-colors duration-200 cursor-pointer"
             style={{ color: '#9ca3af' }}
             onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = isDarkMode ? '#ffffff' : '#000000'; }}

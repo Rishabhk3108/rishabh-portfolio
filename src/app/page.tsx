@@ -2,12 +2,13 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { useTheme } from '@/lib/theme';
 import { certificates, certImagePath, logoImagePath } from '@/lib/certificates-data';
 import { featuredProjects } from '@/lib/projects-data';
 
 export default function Home() {
   const router = useRouter();
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const { isDarkMode, toggleDarkMode } = useTheme();
   const [visibleCards, setVisibleCards] = useState<Set<number>>(new Set());
   const [navHidden, setNavHidden] = useState(false);
   const [hoveredExp, setHoveredExp] = useState<number | null>(null);
@@ -141,10 +142,6 @@ export default function Home() {
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
-  const toggleDarkMode = () => {
-    setIsDarkMode(!isDarkMode);
-  };
-
   const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setContactStatus('submitting');
@@ -170,7 +167,7 @@ export default function Home() {
   };
 
   const featuredCerts = certificates.filter(c =>
-    [10, 11, 2, 43, 72, 51, 52, 6, 7, 50].includes(c.id) && c.hasCert
+    [102, 10, 11, 2, 43, 72, 51, 52, 6, 7, 50].includes(c.id) && c.hasCert
   );
 
   const experienceNodes = [
@@ -1616,106 +1613,35 @@ export default function Home() {
                 Insights on AI engineering, distributed systems, production architecture, and the craft of building software that scales.
               </p>
             </div>
-            <button
-              onClick={() => router.push('/blog')}
-              className="sm:mt-2 px-8 py-4 text-black rounded-full font-medium text-sm flex items-center justify-center gap-2 hover:gap-3 hover:opacity-90 transition-all duration-200 flex-shrink-0 cursor-pointer self-start"
-              style={{ backgroundColor: '#f2b75f' }}
-            >
-              View all posts
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </button>
           </div>
 
-          {/* Blog cards */}
-          <div className="grid md:grid-cols-3 gap-7">
-            {[
-              {
-                previewBg: 'linear-gradient(160deg, #0d1b2a 0%, #1a2f44 50%, #0a1520 100%)',
-                category: 'Development',
-                readTime: '7 min read',
-                title: 'Building and Deploying Telegram Bots on AWS EC2 (ARM64)',
-                desc: 'From writing the bot logic to fixing ARM64 compatibility issues on Ubuntu — a practical...',
-                date: 'Apr 2025',
-              },
-              {
-                previewBg: 'linear-gradient(160deg, #2c1810 0%, #4a2c1a 50%, #1e1008 100%)',
-                category: 'SEO',
-                readTime: '6 min read',
-                title: 'How I Ranked #1 on Google for My Own Name — Beating a 13-Year Veteran',
-                desc: "SEO isn't magic. It's meta tags, consistency, and patience. Here's exactly what I did to...",
-                date: 'Mar 2025',
-              },
-              {
-                previewBg: 'linear-gradient(160deg, #1a2535 0%, #2a3d52 50%, #111c28 100%)',
-                category: 'Journey',
-                readTime: '5 min read',
-                title: 'How I Learned Web Design Using Only a Mobile Device',
-                desc: 'No laptop, no desktop — just an Android phone, a browser, and an obsession with...',
-                date: 'Jan 2025',
-              },
-            ].map((post, i) => (
-              <div
-                key={i}
-                ref={(el) => { cardRefs.current[20 + i] = el; }}
-                className={`group rounded-3xl overflow-hidden cursor-pointer transition-transform duration-300 hover:scale-[1.03] hover:shadow-xl ${isDarkMode ? 'bg-[#1E1E1E]' : 'bg-white'} ${visibleCards.has(20 + i) ? 'card-reveal' : 'opacity-0'}`}
-                style={{ animationDelay: `${i * 180}ms` }}
-              >
-                {/* Image area */}
-                <div className="relative h-56 overflow-hidden" style={{ background: post.previewBg }}>
-                  {/* Hover overlay */}
-                  <div
-                    className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                    style={{
-                      background: isDarkMode
-                        ? 'linear-gradient(to left, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.25) 55%, transparent 100%)'
-                        : 'linear-gradient(to left, rgba(222,218,208,0.92) 0%, rgba(222,218,208,0.45) 55%, transparent 100%)',
-                    }}
-                  >
-                    <div className="w-12 h-12 rounded-full bg-black/70 flex items-center justify-center">
-                      <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Card content */}
-                <div className="p-6 space-y-3">
-                  {/* Tag + read time */}
-                  <div className="flex items-center gap-3">
-                    <span
-                      className="px-3 py-1 rounded-full text-xs font-medium text-black"
-                      style={{ backgroundColor: '#f2b75f' }}
-                    >
-                      {post.category}
-                    </span>
-                    <div className={`flex items-center gap-1 text-xs ${isDarkMode ? 'text-gray-500' : 'text-gray-400'}`}>
-                      <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                      </svg>
-                      {post.readTime}
-                    </div>
-                  </div>
-
-                  {/* Title */}
-                  <h3 className={`text-base font-bold leading-snug transition-colors duration-300 group-hover:text-[#f2b75f] ${isDarkMode ? 'text-white' : 'text-black'}`}>
-                    {post.title}
-                  </h3>
-
-                  {/* Description */}
-                  <p className={`text-sm leading-relaxed transition-colors ${isDarkMode ? 'text-gray-400' : 'text-gray-600'}`}>
-                    {post.desc}
-                  </p>
-
-                  {/* Date */}
-                  <p className={`text-sm pt-1 transition-colors ${isDarkMode ? 'text-gray-500' : 'text-gray-400'}`}>
-                    {post.date}
-                  </p>
-                </div>
-              </div>
-            ))}
+          {/* Coming soon — no articles published yet */}
+          <div
+            ref={(el) => { cardRefs.current[20] = el; }}
+            className={`rounded-3xl px-6 py-12 sm:px-12 flex flex-col sm:flex-row items-center gap-8 text-center sm:text-left ${isDarkMode ? 'bg-[#1E1E1E]' : 'bg-white'} ${visibleCards.has(20) ? 'card-reveal' : 'opacity-0'}`}
+          >
+            <div
+              className="w-16 h-16 rounded-full flex-shrink-0 flex items-center justify-center"
+              style={{ backgroundColor: 'rgba(242, 183, 95, 0.15)' }}
+            >
+              <svg className="w-7 h-7" fill="none" stroke="#f2b75f" viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+              </svg>
+            </div>
+            <div className="flex-1">
+              <h3 className={`text-xl sm:text-2xl font-bold mb-2 ${isDarkMode ? 'text-white' : 'text-black'}`}>
+                Coming soon
+              </h3>
+              <p className={`text-sm sm:text-base leading-relaxed ${isDarkMode ? 'text-gray-400' : 'text-gray-600'}`}>
+                I&apos;m writing up what I&apos;ve learned building AI systems in production. The first articles will appear here soon.
+              </p>
+            </div>
+            <button
+              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+              className={`w-full sm:w-auto px-7 py-3 rounded-full font-semibold text-sm flex-shrink-0 transition-colors ${isDarkMode ? 'bg-gray-200 text-black hover:bg-gray-300' : 'bg-black text-white hover:bg-gray-800'}`}
+            >
+              Get in touch
+            </button>
           </div>
         </div>
       </section>
@@ -1895,7 +1821,10 @@ export default function Home() {
                     className={`text-sm transition-colors duration-200 hover:opacity-100 ${isDarkMode ? 'text-gray-400 hover:text-white' : 'text-gray-400 hover:text-black'}`}
                     onClick={() => {
                       if (item === 'Home') window.scrollTo({ top: 0, behavior: 'smooth' });
-                      if (item === 'Contact') document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+                      else if (item === 'Projects') router.push('/projects');
+                      else if (item === 'About') document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
+                      else if (item === 'Blog') router.push('/blog');
+                      else if (item === 'Contact') document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
                     }}
                   >
                     {item}

@@ -20,6 +20,7 @@ export const logoExtMap: Record<number, string> = {
   32: 'jpg', 40: 'jpg', 43: 'jpg', 45: 'jpg', 47: 'jpg',
   50: 'jpg', 51: 'jpg', 53: 'jpg', 58: 'jpg', 71: 'jpg',
   74: 'jpg', 79: 'jpg', 81: 'jpg', 83: 'jpg', 97: 'jpg',
+  102: 'png',
 };
 
 export function certImagePath(id: number, ext: string): string {
@@ -42,6 +43,14 @@ export const categoryGradients: Record<string, string> = {
 };
 
 export const certificates: Certificate[] = [
+  {
+    id: 102, title: 'Claude Certified Developer – Professional', issuer: 'Anthropic',
+    date: 'Dec 2026', category: 'AI / ML',
+    description: 'Professional-level certification for engineers running Claude-powered systems in production — covering durable multi-agent orchestration, reliable integrations and retrieval, release-gating evaluations, cost and latency optimization, and securing tool-using agents.',
+    credentialId: '102d288f-36f8-4096-b311-d61efc1ea6f5',
+    url: 'https://www.credly.com/badges/102d288f-36f8-4096-b311-d61efc1ea6f5/public_url',
+    logoId: 102, certExt: 'jpg', hasCert: true,
+  },
   {
     id: 1, title: 'Foundations of Data Science', issuer: 'Analytics Vidhya',
     date: 'Dec 2025', category: 'AI / ML',

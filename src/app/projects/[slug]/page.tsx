@@ -2,6 +2,7 @@
 
 import { use, useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { useTheme } from '@/lib/theme';
 import { getProjectBySlug } from '@/lib/projects-data';
 import CrmArchitectureDiagram from './CrmArchitectureDiagram';
 import EnrollmentFlowDiagrams from './EnrollmentFlowDiagrams';
@@ -76,7 +77,7 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ slug: 
   const project = getProjectBySlug(slug);
   const detail = project?.detail;
 
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const { isDarkMode, toggleDarkMode } = useTheme();
   const [navHidden, setNavHidden] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [lightboxImg, setLightboxImg] = useState<string | null>(null);
@@ -194,7 +195,7 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ slug: 
 
           <div className="flex items-center gap-2 sm:gap-4 md:absolute md:right-6">
             <button
-              onClick={() => setIsDarkMode(!isDarkMode)}
+              onClick={toggleDarkMode}
               className={`p-2 rounded-full transition-colors ${isDarkMode ? 'bg-gray-800 hover:bg-gray-700' : 'bg-white hover:bg-gray-100'}`}
             >
               {isDarkMode ? (

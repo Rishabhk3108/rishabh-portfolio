@@ -2,90 +2,14 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-
-const allPosts = [
-  {
-    category: 'Development',
-    readTime: '7 min read',
-    title: 'Building and Deploying Telegram Bots on AWS EC2 (ARM64)',
-    desc: 'From writing the bot logic to fixing ARM64 compatibility issues on Ubuntu — a practical walkthrough of what actually goes wrong and how to fix it.',
-    date: 'Apr 2025',
-    previewBg: 'linear-gradient(160deg, #0d1b2a 0%, #1a2f44 50%, #0a1520 100%)',
-  },
-  {
-    category: 'SEO',
-    readTime: '6 min read',
-    title: 'How I Ranked #1 on Google for My Own Name — Beating a 13-Year Veteran',
-    desc: "SEO isn't magic. It's meta tags, consistency, and patience. Here's exactly what I did to outrank someone with over a decade of head start.",
-    date: 'Mar 2025',
-    previewBg: 'linear-gradient(160deg, #2c1810 0%, #4a2c1a 50%, #1e1008 100%)',
-  },
-  {
-    category: 'Journey',
-    readTime: '5 min read',
-    title: 'How I Learned Web Design Using Only a Mobile Device',
-    desc: "No laptop, no desktop — just an Android phone, a browser, and an obsession with learning. Here's how I went from inspecting other sites to building my own.",
-    date: 'Jan 2025',
-    previewBg: 'linear-gradient(160deg, #1a2535 0%, #2a3d52 50%, #111c28 100%)',
-  },
-  {
-    category: 'Startup',
-    readTime: '8 min read',
-    title: "What I Learned from Failing My First Startup (Badhon Tech)",
-    desc: "Badhon Tech didn't survive. But the lessons from building it — servers, users, decisions, pressure — became the foundation for everything I do now.",
-    date: 'Dec 2024',
-    previewBg: 'linear-gradient(160deg, #1a0d00 0%, #3a1f00 50%, #110800 100%)',
-  },
-  {
-    category: 'Development',
-    readTime: '4 min read',
-    title: "When Your Device Can't Keep Up — Move to the Cloud",
-    desc: "My Android couldn't run React builds or local servers anymore. So I moved everything to the cloud. Here's how that changed my entire workflow.",
-    date: 'Jun 2024',
-    previewBg: 'linear-gradient(160deg, #0a1a0a 0%, #1a3a1a 50%, #050f05 100%)',
-  },
-  {
-    category: 'Journey',
-    readTime: '6 min read',
-    title: 'How I Mastered CSS by Refusing to Give Up',
-    desc: "I didn't read a course. I saw a design, I tried to copy it, I failed, I learned why, and I tried again. That loop is how CSS actually sticks.",
-    date: 'Aug 2023',
-    previewBg: 'linear-gradient(160deg, #1a1a2e 0%, #2a2a4e 50%, #0d0d1e 100%)',
-  },
-  {
-    category: 'SEO',
-    readTime: '5 min read',
-    title: 'Why Your Portfolio Website Is Invisible on Google (And How to Fix It)',
-    desc: "Most developer portfolios have zero SEO. No meta tags, no structure, no strategy. Here's a simple checklist I used to make mine discoverable.",
-    date: 'Nov 2024',
-    previewBg: 'linear-gradient(160deg, #0f1a0f 0%, #1e3a1e 50%, #080f08 100%)',
-  },
-  {
-    category: 'Startup',
-    readTime: '7 min read',
-    title: 'From Idea to Deployed: Building BadhonAI in 30 Days',
-    desc: "I gave myself one month to go from concept to a live product. No team, no funding — just focus, a clear scope, and a lot of late nights.",
-    date: 'Feb 2025',
-    previewBg: 'linear-gradient(160deg, #1a0d20 0%, #3a1a4a 50%, #100815 100%)',
-  },
-  {
-    category: 'Development',
-    readTime: '9 min read',
-    title: 'React Performance in 2025: What Still Matters and What Doesn\'t',
-    desc: "With React 19 and the compiler, some old performance tricks are obsolete. Here's what still counts — and where beginners waste the most effort.",
-    date: 'Mar 2025',
-    previewBg: 'linear-gradient(160deg, #1a1200 0%, #3d2b00 50%, #110c00 100%)',
-  },
-];
-
-const categories = ['All', 'Development', 'SEO', 'Journey', 'Startup'];
+import { useTheme } from '@/lib/theme';
+import { useBackOr } from '@/lib/navigation';
 
 export default function BlogPage() {
   const router = useRouter();
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const { isDarkMode, toggleDarkMode } = useTheme();
+  const goBack = useBackOr('/');
   const [navHidden, setNavHidden] = useState(false);
-  const [search, setSearch] = useState('');
-  const [activeCategory, setActiveCategory] = useState('All');
   const lastScrollY = useRef(0);
   const navBtnRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const [pillStyle, setPillStyle] = useState({ left: 0, width: 0 });
@@ -126,15 +50,6 @@ export default function BlogPage() {
     { label: 'Blog',           action: () => {} },
     { label: 'Contact',        action: () => router.push('/#contact') },
   ];
-
-  const filtered = allPosts.filter(post => {
-    const matchCat = activeCategory === 'All' || post.category === activeCategory;
-    const matchSearch =
-      search === '' ||
-      post.title.toLowerCase().includes(search.toLowerCase()) ||
-      post.desc.toLowerCase().includes(search.toLowerCase());
-    return matchCat && matchSearch;
-  });
 
   return (
     <div className="min-h-screen overflow-x-hidden" style={{ backgroundColor: isDarkMode ? '#181716' : '#e9e7da' }}>
@@ -203,7 +118,7 @@ export default function BlogPage() {
           {/* Right side */}
           <div className="flex items-center gap-2 sm:gap-4 md:absolute md:right-6">
             <button
-              onClick={() => setIsDarkMode(!isDarkMode)}
+              onClick={toggleDarkMode}
               className={`p-2 rounded-full transition-colors ${isDarkMode ? 'bg-gray-800 hover:bg-gray-700' : 'bg-white hover:bg-gray-100'}`}
             >
               {isDarkMode ? (
@@ -282,7 +197,7 @@ export default function BlogPage() {
       <div className="px-6 lg:px-12 pt-28 pb-0">
         <div className="max-w-7xl mx-auto pl-[10%] lg:pl-[15%]">
           <button
-            onClick={() => router.back()}
+            onClick={goBack}
             className="flex items-center gap-1.5 text-sm font-medium transition-colors duration-200 cursor-pointer"
             style={{ color: '#9ca3af' }}
             onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = isDarkMode ? '#ffffff' : '#000000'; }}
@@ -293,132 +208,47 @@ export default function BlogPage() {
         </div>
       </div>
 
-      {/* ── Blog Header ── */}
-      <section className="pt-12 pb-14 px-6 lg:px-12 text-center">
-        <p className="text-sm font-semibold tracking-widest uppercase mb-4" style={{ color: '#f2b75f' }}>
-          Blog
-        </p>
-        <h1 className={`text-3xl lg:text-4xl font-bold mb-4 leading-tight ${isDarkMode ? 'text-white' : 'text-black'}`}>
-          Articles on frontend, React, and UI/UX
-        </h1>
-        <p className={`text-sm max-w-2xl mx-auto leading-relaxed ${isDarkMode ? 'text-gray-400' : 'text-gray-600'}`}>
-          Insights from Rishabh.k. Sharma on modern frontend development, React, UI/UX design, performance, and SEO-friendly web building.
-        </p>
-      </section>
-
-      {/* ── Search + Filters ── */}
-      <section className="px-6 lg:px-12 pb-12">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center gap-4">
-          {/* Search bar */}
-          <div className={`flex-1 flex items-center gap-3 px-5 py-3.5 rounded-full shadow-sm ${isDarkMode ? 'bg-[#1E1E1E]' : 'bg-white'}`}>
-            <svg className={`w-4 h-4 flex-shrink-0 ${isDarkMode ? 'text-gray-500' : 'text-gray-400'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+      {/* ── Coming soon ── */}
+      <section className="pt-12 pb-28 px-6 lg:px-12">
+        <div
+          className={`max-w-2xl mx-auto text-center rounded-3xl px-6 py-14 sm:px-12 shadow-sm ${isDarkMode ? 'bg-[#1E1E1E]' : 'bg-white'}`}
+        >
+          <p className="text-sm font-semibold tracking-widest uppercase mb-4" style={{ color: '#f2b75f' }}>
+            Blog
+          </p>
+          <div
+            className="w-14 h-14 rounded-full mx-auto mb-6 flex items-center justify-center"
+            style={{ backgroundColor: 'rgba(242, 183, 95, 0.15)' }}
+          >
+            <svg className="w-6 h-6" fill="none" stroke="#f2b75f" viewBox="0 0 24 24" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
             </svg>
-            <input
-              type="text"
-              placeholder="Search articles..."
-              value={search}
-              onChange={e => setSearch(e.target.value)}
-              className={`flex-1 bg-transparent outline-none text-sm ${isDarkMode ? 'text-white placeholder-gray-500' : 'text-gray-900 placeholder-gray-400'}`}
-            />
           </div>
-
-          {/* Category chips */}
-          <div className="flex items-center gap-2 flex-wrap">
-            {categories.map(cat => (
-              <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className="px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200"
-                style={
-                  activeCategory === cat
-                    ? { backgroundColor: '#f2b75f', color: '#000' }
-                    : {
-                        backgroundColor: isDarkMode ? '#1E1E1E' : '#fff',
-                        color: isDarkMode ? '#9ca3af' : '#374151',
-                        border: `1px solid ${isDarkMode ? '#2a2a2a' : '#e5e7eb'}`,
-                      }
-                }
-              >
-                {cat}
-              </button>
-            ))}
+          <h1 className={`text-3xl lg:text-4xl font-bold mb-4 leading-tight ${isDarkMode ? 'text-white' : 'text-black'}`}>
+            Coming soon
+          </h1>
+          <p className={`text-sm sm:text-base max-w-lg mx-auto leading-relaxed mb-10 ${isDarkMode ? 'text-gray-400' : 'text-gray-600'}`}>
+            I&apos;m writing up what I&apos;ve learned building AI systems in production. Articles will appear
+            here soon — in the meantime, take a look at my work or get in touch.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button
+              onClick={() => router.push('/projects')}
+              className="w-full sm:w-auto px-7 py-3 rounded-full font-semibold text-sm text-black flex items-center justify-center gap-2 hover:opacity-90 transition-all duration-200 hover:gap-3"
+              style={{ backgroundColor: '#f2b75f' }}
+            >
+              View my work
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </button>
+            <button
+              onClick={() => router.push('/#contact')}
+              className={`w-full sm:w-auto px-7 py-3 rounded-full font-semibold text-sm transition-colors ${isDarkMode ? 'bg-gray-200 text-black hover:bg-gray-300' : 'bg-black text-white hover:bg-gray-800'}`}
+            >
+              Get in touch
+            </button>
           </div>
-        </div>
-      </section>
-
-      {/* ── Posts Grid ── */}
-      <section className="px-6 lg:px-12 pb-24">
-        <div className="max-w-7xl mx-auto">
-          {filtered.length === 0 ? (
-            <div className={`text-center py-24 ${isDarkMode ? 'text-gray-500' : 'text-gray-400'}`}>
-              No articles match your search.
-            </div>
-          ) : (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
-              {filtered.map((post, i) => (
-                <article
-                  key={i}
-                  className={`group rounded-3xl overflow-hidden cursor-pointer transition-all duration-300 hover:scale-[1.02] hover:shadow-xl ${isDarkMode ? 'bg-[#1E1E1E]' : 'bg-white'}`}
-                >
-                  {/* Image */}
-                  <div className="relative overflow-hidden" style={{ height: '220px', background: post.previewBg }}>
-                    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                      style={{ background: 'rgba(0,0,0,0.25)' }}>
-                      <div className="w-12 h-12 rounded-full bg-black/60 flex items-center justify-center">
-                        <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                        </svg>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Content */}
-                  <div className="p-6 flex flex-col gap-3">
-                    {/* Meta row */}
-                    <div className="flex items-center gap-3">
-                      <span className="flex items-center gap-1 text-xs font-semibold" style={{ color: '#f2b75f' }}>
-                        <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
-                        </svg>
-                        {post.category}
-                      </span>
-                      <span className={`flex items-center gap-1 text-xs ${isDarkMode ? 'text-gray-500' : 'text-gray-400'}`}>
-                        <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                        {post.readTime}
-                      </span>
-                    </div>
-
-                    {/* Title */}
-                    <h2 className={`text-base font-bold leading-snug transition-colors duration-200 group-hover:text-[#f2b75f] ${isDarkMode ? 'text-white' : 'text-black'}`}>
-                      {post.title}
-                    </h2>
-
-                    {/* Description */}
-                    <p className={`text-sm leading-relaxed ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>
-                      {post.desc}
-                    </p>
-
-                    {/* Footer row */}
-                    <div className="flex items-center justify-between pt-2 mt-auto">
-                      <span className={`text-xs ${isDarkMode ? 'text-gray-500' : 'text-gray-400'}`}>{post.date}</span>
-                      <button
-                        className="text-xs font-semibold flex items-center gap-1 transition-all duration-200 hover:gap-2"
-                        style={{ color: '#f2b75f' }}
-                      >
-                        Read more
-                        <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                        </svg>
-                      </button>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          )}
         </div>
       </section>
 

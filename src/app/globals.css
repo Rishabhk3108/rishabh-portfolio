@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --background: #e9e7da;
   --foreground: #171717;
 }
 
@@ -12,11 +12,11 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Theme is chosen by the site's toggle (see src/lib/theme.ts), not the OS directly. */
+:root[data-theme="dark"] {
+  --background: #181716;
+  --foreground: #ededed;
+  color-scheme: dark;
 }
 
 body {

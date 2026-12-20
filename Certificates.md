@@ -1115,3 +1115,16 @@ Issued Mar 2024
 No url 
 
 Company logo same as the 79
+
+-------------------------------------------
+102. Claude Certified Developer - Professional
+
+Anthropic
+
+Issued Dec 2026 · Expires Dec 2027
+
+Credential ID 102d288f-36f8-4096-b311-d61efc1ea6f5
+
+https://www.credly.com/badges/102d288f-36f8-4096-b311-d61efc1ea6f5/public_url
+
+Company logo 102 (new — cropped from the certificate)
